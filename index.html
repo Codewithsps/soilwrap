@@ -1,851 +1,1021 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0E1B26">
-<title>Yatra Route — Journeys Worth Repeating</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0E1B26;
-  --teal:#0F4C5C;
-  --amber:#E2811A;
-  --amber-soft:#F2A84D;
-  --cream:#F7F4EC;
-  --sand:#EDE4D3;
-  --line:#DCD3BE;
-  --text:#1D2430;
-  --text-soft:#5B6472;
-  --white:#FFFFFF;
-  --radius-lg:22px;
-  --radius-sm:10px;
-  --maxw:1240px;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-y:none;background:var(--cream);}
-body{
-  font-family:'Inter',sans-serif;
-  color:var(--text);
-  background:var(--cream);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-button{font-family:inherit;cursor:pointer;border:none;background:none;}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
-h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:450;line-height:1.08;letter-spacing:-0.01em;}
-.serif-italic{font-style:italic;font-weight:450;}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
-@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important;}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soilwrap Technologies | Web Development, Marketing & Branding</title>
+    <meta name="description"
+        content="Soilwrap Technologies — an all-in-one platform for web development, digital marketing, marketplace management, payment solutions and branding.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0E211D',
+                        teal: {
+                            950: '#062421',
+                            900: '#0B322D',
+                            700: '#0F6F66',
+                            600: '#0D9488',
+                            500: '#14B8A6',
+                            100: '#DCF3EF',
+                            50: '#F3FAF8',
+                        },
+                        mint: '#5EEAD4',
+                        paper: '#F7FAF8',
+                    },
+                    fontFamily: {
+                        display: ['Sora', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* ============ HEADER ============ */
-header{
-  position:sticky;top:0;z-index:500;
-  background:rgba(247,244,236,0.88);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:var(--maxw);margin:0 auto;}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;color:var(--ink);}
-.logo svg{flex-shrink:0;}
-.nav-links{display:flex;gap:34px;list-style:none;}
-.nav-links a{font-size:0.96rem;font-weight:500;color:var(--text);position:relative;padding:4px 0;}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--amber);transition:width .25s ease;}
-.nav-links a:hover::after{width:100%;}
-.nav-cta{display:flex;align-items:center;gap:18px;}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 24px;border-radius:100px;font-weight:600;font-size:0.92rem;
-  transition:transform .2s ease, box-shadow .2s ease;
-}
-.btn-primary{background:var(--amber);color:var(--white);box-shadow:0 6px 18px rgba(226,129,26,0.28);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(226,129,26,0.36);}
-.btn-outline{border:1.5px solid var(--ink);color:var(--ink);}
-.btn-outline:hover{background:var(--ink);color:var(--white);}
-.btn-ghost{color:var(--ink);font-weight:600;}
-.phone-line{font-size:0.85rem;color:var(--text-soft);}
-.burger{display:none;flex-direction:column;gap:5px;width:26px;}
-.burger span{height:2px;background:var(--ink);border-radius:2px;}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F7FAF8;
+            color: #0E211D;
+        }
 
-/* ============ HERO ============ */
-.hero{
-  position:relative;min-height:92vh;display:flex;align-items:flex-end;
-  overflow:hidden;color:var(--white);
-}
-.hero-bg{position:absolute;inset:0;z-index:0;}
-.hero-bg img{width:100%;height:100%;object-fit:cover;}
-.hero-bg::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(14,27,38,0.15) 0%, rgba(14,27,38,0.35) 55%, rgba(14,27,38,0.9) 100%);
-}
-.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:64px;}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;}
-.hero h1{font-size:clamp(2.6rem, 5.4vw, 4.6rem);color:var(--white);}
-.hero p.lede{margin-top:20px;max-width:430px;font-size:1.08rem;color:rgba(255,255,255,0.86);}
-.hero-actions{margin-top:32px;display:flex;gap:16px;flex-wrap:wrap;}
-.hero-stats{display:flex;flex-direction:column;gap:22px;border-left:1px solid rgba(255,255,255,0.3);padding-left:32px;}
-.hero-stat b{display:block;font-family:'Fraunces',serif;font-size:2.1rem;font-weight:450;}
-.hero-stat span{font-size:0.85rem;color:rgba(255,255,255,0.75);}
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-display {
+            font-family: 'Sora', sans-serif;
+        }
 
-/* search bar */
-.searchbar{
-  position:relative;z-index:2;margin-top:44px;
-  background:var(--white);border-radius:18px;padding:10px;
-  display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;
-  box-shadow:0 24px 60px rgba(14,27,38,0.3);
-}
-.search-field{padding:12px 16px;border-radius:12px;min-height:60px;}
-.search-field:hover{background:var(--cream);}
-.search-field label{display:block;font-size:0.72rem;font-weight:600;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:3px;}
-.search-field select{border:none;background:none;font-family:inherit;font-size:0.95rem;color:var(--text);width:100%;font-weight:500;}
-.search-btn{background:var(--ink);color:var(--white);border-radius:12px;padding:0 30px;font-weight:600;font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;}
-.search-btn:hover{background:var(--teal);}
-.search-btn svg{flex-shrink:0;}
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
 
-/* ============ SECTION COMMON ============ */
-section{padding:110px 0;}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:52px;flex-wrap:wrap;}
-.section-head h2{font-size:clamp(2rem, 3.4vw, 2.9rem);max-width:560px;}
-.section-head p{max-width:380px;color:var(--text-soft);font-size:1rem;}
-.tag{font-size:0.82rem;color:var(--amber);font-weight:600;margin-bottom:10px;display:block;}
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-/* ============ REGIONS (asymmetric grid) ============ */
-.region-grid{
-  display:grid;
-  grid-template-columns:repeat(4, 1fr);
-  grid-template-rows:220px 220px;
-  gap:16px;
-}
-.region-card{
-  position:relative;border-radius:var(--radius-lg);overflow:hidden;
-  color:var(--white);
-}
-.region-card:nth-child(1){grid-column:1 / 3;grid-row:1 / 3;}
-.region-card:nth-child(2){grid-column:3 / 5;grid-row:1 / 2;}
-.region-card:nth-child(3){grid-column:3 / 4;grid-row:2 / 3;}
-.region-card:nth-child(4){grid-column:4 / 5;grid-row:2 / 3;}
-.region-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
-.region-card:hover img{transform:scale(1.06);}
-.region-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 40%, rgba(14,27,38,0.78) 100%);}
-.region-label{position:absolute;left:22px;bottom:18px;z-index:2;}
-.region-label h3{font-size:1.35rem;color:var(--white);font-weight:450;}
-.region-label span{font-size:0.82rem;color:rgba(255,255,255,0.8);}
+        .grain {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 18px 18px;
+        }
 
-/* ============ TRIP CARDS ============ */
-.trip-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:28px;}
-.trip-card{
-  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
-  border:1px solid var(--line);
-  transition:transform .25s ease, box-shadow .25s ease;
-}
-.trip-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(14,27,38,0.12);}
-.trip-img{position:relative;height:230px;overflow:hidden;}
-.trip-img img{width:100%;height:100%;object-fit:cover;}
-.trip-days{position:absolute;top:16px;left:16px;background:rgba(14,27,38,0.75);color:var(--white);font-size:0.78rem;font-weight:600;padding:6px 12px;border-radius:100px;backdrop-filter:blur(4px);}
-.trip-body{padding:24px;}
-.trip-loc{font-size:0.8rem;color:var(--amber);font-weight:600;margin-bottom:8px;}
-.trip-body h3{font-size:1.32rem;margin-bottom:10px;}
-.trip-body p{font-size:0.92rem;color:var(--text-soft);margin-bottom:18px;}
-.trip-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line);}
-.trip-price b{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--ink);}
-.trip-price span{font-size:0.78rem;color:var(--text-soft);}
-.view-link{font-size:0.88rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;}
-.view-link:hover{color:var(--amber);}
+        @media (prefers-reduced-motion: reduce) {
 
-/* ============ SPOTLIGHT ITINERARY (sequence = numbered) ============ */
-.spotlight{background:var(--ink);color:var(--white);border-radius:32px;padding:64px;margin-top:20px;}
-.spotlight-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:60px;}
-.spotlight-media{border-radius:20px;overflow:hidden;height:100%;min-height:420px;}
-.spotlight-media img{width:100%;height:100%;object-fit:cover;}
-.spotlight h2{color:var(--white);font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:12px;}
-.spotlight-sub{color:rgba(255,255,255,0.68);max-width:480px;margin-bottom:36px;}
-.day-row{display:flex;gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,0.14);}
-.day-row:last-child{border-bottom:1px solid rgba(255,255,255,0.14);}
-.day-num{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--amber-soft);width:46px;flex-shrink:0;}
-.day-copy h4{color:var(--white);font-size:1.02rem;font-weight:600;margin-bottom:4px;}
-.day-copy p{font-size:0.9rem;color:rgba(255,255,255,0.65);}
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
 
-/* ============ WHY US — split panel ============ */
-.why-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
-.why-media{border-radius:var(--radius-lg);overflow:hidden;height:520px;}
-.why-media img{width:100%;height:100%;object-fit:cover;}
-.why-list{display:flex;flex-direction:column;}
-.why-item{display:flex;gap:22px;padding:26px 0;border-top:1px solid var(--line);}
-.why-item:last-child{border-bottom:1px solid var(--line);}
-.why-icon{width:48px;height:48px;border-radius:14px;background:var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--teal);}
-.why-copy h4{font-size:1.12rem;font-weight:600;margin-bottom:6px;font-family:'Inter',sans-serif;}
-.why-copy p{color:var(--text-soft);font-size:0.94rem;max-width:440px;}
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            animation: revealIn 0.7s ease forwards;
+        }
 
-/* ============ GALLERY ============ */
-.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
-.filter-btn{padding:9px 20px;border-radius:100px;border:1.5px solid var(--line);font-size:0.86rem;font-weight:600;color:var(--text-soft);transition:all .2s ease;}
-.filter-btn.active, .filter-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white);}
-.masonry{columns:4 220px;column-gap:16px;}
-.masonry-item{break-inside:avoid;margin-bottom:16px;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;}
-.masonry-item img{width:100%;display:block;transition:transform .5s ease;}
-.masonry-item:hover img{transform:scale(1.05);}
-.masonry-item .cap{position:absolute;left:14px;bottom:12px;color:var(--white);font-size:0.85rem;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.5);opacity:0;transition:opacity .25s ease;}
-.masonry-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,0.55) 100%);opacity:0;transition:opacity .25s ease;}
-.masonry-item:hover::after,.masonry-item:hover .cap{opacity:1;}
+        @keyframes revealIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-/* ============ TESTIMONIALS ============ */
-.test-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:10px;}
-.test-track::-webkit-scrollbar{height:6px;}
-.test-track::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
-.test-card{
-  scroll-snap-align:start;flex:0 0 380px;background:var(--white);
-  border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;
-}
-.stars{color:var(--amber);font-size:0.95rem;margin-bottom:16px;letter-spacing:2px;}
-.test-card p{font-size:1rem;color:var(--text);margin-bottom:22px;}
-.test-who{display:flex;align-items:center;gap:12px;}
-.test-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;}
-.test-who b{font-size:0.92rem;display:block;}
-.test-who span{font-size:0.8rem;color:var(--text-soft);}
-
-/* ============ CTA BANNER ============ */
-.cta-banner{
-  position:relative;border-radius:32px;overflow:hidden;padding:90px 60px;
-  text-align:center;color:var(--white);
-}
-.cta-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
-.cta-banner::after{content:"";position:absolute;inset:0;background:rgba(14,27,38,0.72);z-index:1;}
-.cta-content{position:relative;z-index:2;max-width:620px;margin:0 auto;}
-.cta-content h2{color:var(--white);font-size:clamp(2rem,4vw,3rem);margin-bottom:18px;}
-.cta-content p{color:rgba(255,255,255,0.8);margin-bottom:32px;}
-
-/* ============ FOOTER ============ */
-footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:80px 0 30px;}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.12);}
-.footer-logo{color:var(--white);font-family:'Fraunces',serif;font-size:1.4rem;margin-bottom:14px;}
-.footer-grid p{font-size:0.9rem;max-width:280px;}
-.footer-col h5{color:var(--white);font-size:0.9rem;font-weight:600;margin-bottom:18px;}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
-.footer-col a{font-size:0.9rem;}
-.footer-col a:hover{color:var(--amber-soft);}
-.newsletter{display:flex;margin-top:16px;border-radius:100px;overflow:hidden;border:1px solid rgba(255,255,255,0.25);}
-.newsletter input{flex:1;background:none;border:none;padding:12px 16px;color:var(--white);font-size:0.88rem;}
-.newsletter input::placeholder{color:rgba(255,255,255,0.5);}
-.newsletter button{background:var(--amber);color:var(--white);padding:0 20px;font-weight:600;font-size:0.85rem;}
-.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:0.82rem;flex-wrap:wrap;gap:12px;}
-.social-row{display:flex;gap:14px;}
-.social-row a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;}
-.social-row a:hover{background:var(--amber);border-color:var(--amber);}
-
-/* ============ MODAL ============ */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(14,27,38,0.6);backdrop-filter:blur(4px);
-  display:none;align-items:center;justify-content:center;z-index:1000;padding:24px;
-}
-.modal-overlay.open{display:flex;}
-.modal{
-  background:var(--cream);border-radius:24px;max-width:920px;width:100%;
-  max-height:88vh;overflow-y:auto;position:relative;
-}
-.modal-hero{position:relative;height:280px;}
-.modal-hero img{width:100%;height:100%;object-fit:cover;}
-.modal-close{
-  position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;
-  background:rgba(14,27,38,0.7);color:var(--white);display:flex;align-items:center;justify-content:center;
-  font-size:1.2rem;z-index:5;
-}
-.modal-close:hover{background:var(--amber);}
-.modal-body{padding:40px 44px 48px;}
-.modal-tag{color:var(--amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;}
-.modal-body h3{font-size:1.9rem;margin-bottom:10px;}
-.modal-meta{display:flex;gap:24px;margin:18px 0 26px;flex-wrap:wrap;}
-.modal-meta div span{display:block;font-size:0.76rem;color:var(--text-soft);text-transform:uppercase;letter-spacing:.03em;}
-.modal-meta div b{font-family:'Fraunces',serif;font-size:1.2rem;}
-.modal-desc{color:var(--text-soft);margin-bottom:30px;max-width:640px;}
-.modal-body h4.itin-head{font-size:1.1rem;margin-bottom:18px;}
-.modal-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px;}
-.modal-gallery img{border-radius:12px;height:90px;object-fit:cover;width:100%;}
-.modal-actions{margin-top:34px;display:flex;gap:14px;}
-
-/* ============ RESPONSIVE ============ */
-@media (max-width:980px){
-  .nav-links, .nav-cta .phone-line{display:none;}
-  .burger{display:flex;}
-  .hero-grid{grid-template-columns:1fr;}
-  .hero-stats{flex-direction:row;border-left:none;border-top:1px solid rgba(255,255,255,0.3);padding:20px 0 0;gap:32px;}
-  .searchbar{grid-template-columns:1fr 1fr;}
-  .search-btn{grid-column:1 / 3;}
-  .region-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:180px 180px 180px;}
-  .region-card:nth-child(1){grid-column:1/3;grid-row:1/2;}
-  .region-card:nth-child(2){grid-column:1/2;grid-row:2/3;}
-  .region-card:nth-child(3){grid-column:2/3;grid-row:2/3;}
-  .region-card:nth-child(4){grid-column:1/3;grid-row:3/4;}
-  .trip-grid{grid-template-columns:repeat(2,1fr);}
-  .spotlight{padding:40px 28px;}
-  .spotlight-grid{grid-template-columns:1fr;}
-  .spotlight-media{min-height:280px;}
-  .why-grid{grid-template-columns:1fr;}
-  .why-media{height:320px;order:2;}
-  .masonry{columns:3 160px;}
-  .footer-grid{grid-template-columns:1fr 1fr;row-gap:36px;}
-}
-@media (max-width:600px){
-  .wrap{padding:0 20px;}
-  section{padding:70px 0;}
-  .nav{padding:16px 20px;}
-  .logo{font-size:1.25rem;}
-  .nav-cta{gap:12px;}
-  .nav-cta .btn-primary{padding:10px 16px;font-size:0.82rem;}
-  .hero{min-height:100vh;}
-  .hero-stats{gap:20px;flex-wrap:wrap;}
-  .hero-stat b{font-size:1.7rem;}
-  .searchbar{grid-template-columns:1fr;}
-  .search-field{min-height:52px;}
-  .search-btn{grid-column:1;}
-  .region-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,200px);}
-  .region-card:nth-child(1),.region-card:nth-child(2),.region-card:nth-child(3),.region-card:nth-child(4){grid-column:1;}
-  .region-card:nth-child(1){grid-row:1;}
-  .region-card:nth-child(2){grid-row:2;}
-  .region-card:nth-child(3){grid-row:3;}
-  .region-card:nth-child(4){grid-row:4;}
-  .trip-grid{grid-template-columns:1fr;}
-  .masonry{columns:2 140px;}
-  .footer-grid{grid-template-columns:1fr;}
-  .modal-gallery{grid-template-columns:repeat(2,1fr);}
-  .modal-body{padding:28px 22px 36px;}
-  .cta-banner{padding:60px 24px;}
-}
-
-@media (max-width:380px){
-  .nav-cta .btn-primary{display:none;}
-}
-
-/* Mobile nav overlay */
-.mobile-nav{
-  position:fixed;top:0;left:0;right:0;bottom:0;
-  width:100%;height:100dvh;
-  margin:0;background:var(--ink);z-index:600;
-  display:none;flex-direction:column;
-  padding:max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-  overflow-y:auto;
-}
-.mobile-nav.open{display:flex;}
-.mobile-nav-top{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.mobile-nav-top .logo{color:var(--white);}
-.mobile-nav-close{color:var(--white);font-size:1.6rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;}
-.mobile-nav-close:hover{background:var(--amber);border-color:var(--amber);}
-.mobile-nav ul{list-style:none;margin-top:44px;display:flex;flex-direction:column;gap:2px;flex:1;}
-.mobile-nav li{opacity:0;transform:translateY(14px);}
-.mobile-nav.open li{animation:navItemIn .5s ease forwards;}
-.mobile-nav.open li:nth-child(1){animation-delay:.05s;}
-.mobile-nav.open li:nth-child(2){animation-delay:.1s;}
-.mobile-nav.open li:nth-child(3){animation-delay:.15s;}
-.mobile-nav.open li:nth-child(4){animation-delay:.2s;}
-.mobile-nav.open li:nth-child(5){animation-delay:.25s;}
-@keyframes navItemIn{to{opacity:1;transform:translateY(0);}}
-@media (prefers-reduced-motion: reduce){.mobile-nav li{opacity:1;transform:none;animation:none;}}
-.mobile-nav a{color:var(--white);font-family:'Fraunces',serif;font-size:2rem;padding:14px 0;display:block;border-bottom:1px solid rgba(255,255,255,0.12);}
-.mobile-nav-foot{flex-shrink:0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:16px;}
-.mobile-nav-foot .btn{width:fit-content;}
-.mobile-nav-contact{font-size:0.88rem;color:rgba(255,255,255,0.6);display:flex;flex-direction:column;gap:4px;}
-</style>
+        :focus-visible {
+            outline: 2px solid #0D9488;
+            outline-offset: 3px;
+        }
+    </style>
 </head>
-<body>
 
-<!-- ============ HEADER ============ -->
-<header>
-  <div class="nav">
-    <a href="#" class="logo">
-      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-        <path d="M15 2C15 2 22 10 22 17C22 21.4183 18.9706 25 15 25C11.0294 25 8 21.4183 8 17C8 10 15 2 15 2Z" stroke="#E2811A" stroke-width="2"/>
-        <path d="M15 25V28" stroke="#0E1B26" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      Yatra Route
-    </a>
-    <ul class="nav-links">
-      <li><a href="#destinations">Destinations</a></li>
-      <li><a href="#trips">Trips</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-cta">
-      <span class="phone-line">+91 98765 43210</span>
-      <a href="#contact" class="btn btn-primary">Plan My Trip</a>
-      <button class="burger" id="burgerBtn" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
+<body class="antialiased text-ink">
 
-<!-- Mobile nav -->
-<div class="mobile-nav" id="mobileNav">
-  <div class="mobile-nav-top">
-    <a href="#" class="logo">Yatra Route</a>
-    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
-  </div>
-  <ul>
-    <li><a href="#destinations">Destinations</a></li>
-    <li><a href="#trips">Trips</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="mobile-nav-foot">
-    <a href="#contact" class="btn btn-primary">Plan My Trip</a>
-    <div class="mobile-nav-contact">
-      <span>hello@yatraroute.com</span>
-      <span>+91 98765 43210</span>
-    </div>
-  </div>
-</div>
+    <!-- ============ HEADER ============ -->
+    <header class="fixed top-0 inset-x-0 z-50 border-b border-teal-900/5 bg-paper/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+            <a href="#top" class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 20C4 20 6 6 12 4C18 6 20 20 20 20" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M9 20C9 15 10 11 12 9C14 11 15 15 15 20" stroke="#5EEAD4" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="font-display font-bold text-lg tracking-tight text-teal-950">Soilwrap<span
+                        class="text-teal-600">.</span></span>
+            </a>
 
-<!-- ============ HERO ============ -->
-<section class="hero" style="padding:0;">
-  <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1617824077840-0d7a0cd13448?auto=format&fit=crop&w=1800&q=80" alt="Winding road through the snow-covered mountains of Ladakh">
-  </div>
-  <div class="hero-inner wrap">
-    <div class="hero-grid">
-      <div>
-        <h1>Journeys worth <span class="serif-italic">repeating.</span></h1>
-        <p class="lede">Yatra Route plans small-group and private trips across India and beyond — handled end to end, from the first idea to the last sunset.</p>
-        <div class="hero-actions">
-          <a href="#trips" class="btn btn-primary">Browse Trips</a>
-          <a href="#contact" class="btn btn-outline" style="border-color:rgba(255,255,255,0.6);color:#fff;">Talk to a Planner</a>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>12,400+</b><span>Travelers guided</span></div>
-        <div class="hero-stat"><b>46</b><span>Destinations covered</span></div>
-        <div class="hero-stat"><b>9 yrs</b><span>Planning journeys</span></div>
-      </div>
-    </div>
+            <nav class="hidden lg:flex items-center gap-9 font-medium text-[15px] text-ink/70">
+                <a href="#about" class="hover:text-teal-700 transition-colors">About</a>
+                <a href="#services" class="hover:text-teal-700 transition-colors">Services</a>
+                <a href="#work" class="hover:text-teal-700 transition-colors">Work</a>
+                <a href="#process" class="hover:text-teal-700 transition-colors">Process</a>
+                <a href="#faq" class="hover:text-teal-700 transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-teal-700 transition-colors">Contact</a>
+            </nav>
 
-    <div class="searchbar">
-      <div class="search-field">
-        <label>Destination</label>
-        <select>
-          <option>Where to?</option>
-          <option>Ladakh, India</option>
-          <option>Kerala Backwaters</option>
-          <option>Bali, Indonesia</option>
-          <option>Santorini, Greece</option>
-          <option>Serengeti, Tanzania</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label>Month</label>
-        <select>
-          <option>Anytime</option>
-          <option>October</option>
-          <option>November</option>
-          <option>December</option>
-          <option>January</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label>Travelers</label>
-        <select>
-          <option>2 Adults</option>
-          <option>1 Adult</option>
-          <option>3–5 Adults</option>
-          <option>Family with kids</option>
-        </select>
-      </div>
-      <button class="search-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search Trips</button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DESTINATIONS ============ -->
-<section id="destinations">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="tag">Explore by region</span>
-        <h2>Pick a landscape, we'll handle the route.</h2>
-      </div>
-      <p>From high-altitude desert to coral reef — each region on Yatra Route is scouted, mapped and run by planners who've walked it themselves.</p>
-    </div>
-    <div class="region-grid">
-      <a href="#trips" class="region-card">
-        <img src="https://images.unsplash.com/photo-1600438831035-48f5f196d3bf?auto=format&fit=crop&w=1000&q=80" alt="Mountains beside a turquoise lake in Ladakh">
-        <div class="region-label"><h3>Himalaya &amp; Ladakh</h3><span>14 trips</span></div>
-      </a>
-      <a href="#trips" class="region-card">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Tropical beach coastline">
-        <div class="region-label"><h3>Coastal &amp; Islands</h3><span>9 trips</span></div>
-      </a>
-      <a href="#trips" class="region-card">
-        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=700&q=80" alt="Ancient temple ruins">
-        <div class="region-label"><h3>Heritage Trails</h3><span>11 trips</span></div>
-      </a>
-      <a href="#trips" class="region-card">
-        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=700&q=80" alt="Safari savanna with wildlife">
-        <div class="region-label"><h3>Wildlife Safari</h3><span>6 trips</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TRIPS ============ -->
-<section id="trips" style="background:var(--sand);">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="tag">Signature trips</span>
-        <h2>Fixed departures, planned in detail.</h2>
-      </div>
-      <p>Every trip below opens into a full day-by-day itinerary, inclusions and a photo gallery from the actual route.</p>
-    </div>
-    <div class="trip-grid" id="tripGrid"></div>
-  </div>
-</section>
-
-<!-- ============ SPOTLIGHT ITINERARY ============ -->
-<section>
-  <div class="wrap">
-    <div class="spotlight">
-      <div class="spotlight-grid">
-        <div class="spotlight-media">
-          <img src="https://images.unsplash.com/photo-1617824077360-7a77db40aae1?auto=format&fit=crop&w=900&q=80" alt="Road running through Ladakh's mountain range">
-        </div>
-        <div>
-          <span class="tag">Flagship route</span>
-          <h2>Ladakh High Passes — 7 Days</h2>
-          <p class="spotlight-sub">Leh to Pangong via Khardung La and Chang La, with two full acclimatization days built in. This is the itinerary our planners run most often.</p>
-
-          <div class="day-row">
-            <div class="day-num">01</div>
-            <div class="day-copy"><h4>Arrive in Leh</h4><p>Land, rest, and a slow evening at the market to adjust to altitude.</p></div>
-          </div>
-          <div class="day-row">
-            <div class="day-num">02</div>
-            <div class="day-copy"><h4>Acclimatization day</h4><p>Short walk to Shanti Stupa, monastery visits, no long drives.</p></div>
-          </div>
-          <div class="day-row">
-            <div class="day-num">03</div>
-            <div class="day-copy"><h4>Leh to Nubra via Khardung La</h4><p>Cross one of the world's highest motorable passes, camp among sand dunes.</p></div>
-          </div>
-          <div class="day-row">
-            <div class="day-num">04</div>
-            <div class="day-copy"><h4>Nubra to Pangong via Shyok</h4><p>River-side route to the lake, arriving in time for sunset over the water.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHY US ============ -->
-<section id="why">
-  <div class="wrap">
-    <div class="why-grid">
-      <div class="why-media">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Traveler looking over temple landscape">
-      </div>
-      <div>
-        <span class="tag">Why Yatra Route</span>
-        <h2 style="margin-bottom:30px;max-width:480px;">Planning that holds up once you're actually there.</h2>
-        <div class="why-list">
-          <div class="why-item">
-            <div class="why-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="tel:+918826088213" class="text-sm font-medium text-ink/70 hover:text-teal-700">+91 88260
+                    88213</a>
+                <a href="#contact"
+                    class="rounded-full bg-teal-950 text-white text-sm font-semibold px-5 py-2.5 hover:bg-teal-700 transition-colors">Get
+                    a proposal</a>
             </div>
-            <div class="why-copy"><h4>Locally scouted routes</h4><p>No itinerary goes live until a planner has driven or walked it themselves.</p></div>
-          </div>
-          <div class="why-item">
-            <div class="why-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            </div>
-            <div class="why-copy"><h4>Real-time trip support</h4><p>A single point of contact through the trip — reachable by call or WhatsApp.</p></div>
-          </div>
-          <div class="why-item">
-            <div class="why-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
-            </div>
-            <div class="why-copy"><h4>Fixed, upfront pricing</h4><p>What you see on a trip page is what you pay — no hidden add-ons at checkout.</p></div>
-          </div>
-          <div class="why-item">
-            <div class="why-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-            <div class="why-copy"><h4>Small groups by design</h4><p>Most departures are capped at 12 travelers, some routes run private-only.</p></div>
-          </div>
+
+            <button id="menuBtn" aria-label="Open menu"
+                class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-teal-900/10">
+                <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 6h18M3 12h18M3 18h18" stroke="#0E211D" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+            </button>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ GALLERY ============ -->
-<section id="gallery" style="background:var(--sand);">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="tag">From the road</span>
-        <h2>The gallery, unfiltered.</h2>
-      </div>
-      <p>Shots pulled from actual Yatra Route departures — not stock photography.</p>
-    </div>
-    <div class="gallery-filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="mountains">Mountains</button>
-      <button class="filter-btn" data-filter="coast">Coast</button>
-      <button class="filter-btn" data-filter="culture">Culture</button>
-      <button class="filter-btn" data-filter="wildlife">Wildlife</button>
-    </div>
-    <div class="masonry" id="masonryGrid">
-      <div class="masonry-item" data-cat="mountains"><img src="https://images.unsplash.com/photo-1617824077840-0d7a0cd13448?auto=format&fit=crop&w=500&q=80" alt="Snow-covered mountain road at Khardung La"><span class="cap">Khardung La, Ladakh</span></div>
-      <div class="masonry-item" data-cat="coast"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Turquoise ocean beach"><span class="cap">Havelock Island</span></div>
-      <div class="masonry-item" data-cat="culture"><img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=500&q=80" alt="Ancient temple architecture"><span class="cap">Angkor Wat, Cambodia</span></div>
-      <div class="masonry-item" data-cat="wildlife"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=500&q=80" alt="Elephants on savanna"><span class="cap">Serengeti Plains</span></div>
-      <div class="masonry-item" data-cat="mountains"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80" alt="Forest road at dawn"><span class="cap">Valley of Flowers</span></div>
-      <div class="masonry-item" data-cat="coast"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=500&q=80" alt="Santorini cliffside town"><span class="cap">Oia, Santorini</span></div>
-      <div class="masonry-item" data-cat="culture"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=500&q=80" alt="Venice canal boats"><span class="cap">Venice Backstreets</span></div>
-      <div class="masonry-item" data-cat="mountains"><img src="https://images.unsplash.com/photo-1600438831035-48f5f196d3bf?auto=format&fit=crop&w=500&q=80" alt="Pangong Tso lake surrounded by mountains"><span class="cap">Pangong Tso, Ladakh</span></div>
-      <div class="masonry-item" data-cat="wildlife"><img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=500&q=80" alt="Aurora over snowy landscape"><span class="cap">Tromsø, Norway</span></div>
-      <div class="masonry-item" data-cat="coast"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=500&q=80" alt="Desert sand dunes"><span class="cap">Thar Desert Camp</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="tag">Traveler notes</span>
-        <h2>What the last group said.</h2>
-      </div>
-    </div>
-    <div class="test-track">
-      <div class="test-card">
-        <div class="stars">★★★★★</div>
-        <p>"The Ladakh itinerary was exactly as detailed on the site — including the acclimatization days, which made all the difference."</p>
-        <div class="test-who"><img class="test-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Traveler portrait"><div><b>Ananya Rao</b><span>Bengaluru</span></div></div>
-      </div>
-      <div class="test-card">
-        <div class="stars">★★★★★</div>
-        <p>"Our planner was reachable through the entire Bali trip. When a ferry got cancelled, the whole day was rebooked within the hour."</p>
-        <div class="test-who"><img class="test-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Traveler portrait"><div><b>Rohan Mehta</b><span>Pune</span></div></div>
-      </div>
-      <div class="test-card">
-        <div class="stars">★★★★★</div>
-        <p>"Small-group format meant we actually got to know the other six travelers. Felt nothing like a standard tour package."</p>
-        <div class="test-who"><img class="test-avatar" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=100&q=80" alt="Traveler portrait"><div><b>Sana Iqbal</b><span>Lucknow</span></div></div>
-      </div>
-      <div class="test-card">
-        <div class="stars">★★★★★</div>
-        <p>"Pricing was upfront from day one — no surprise add-ons when the final invoice came through."</p>
-        <div class="test-who"><img class="test-avatar" src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=100&q=80" alt="Traveler portrait"><div><b>Devraj Singh</b><span>Delhi</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section>
-  <div class="wrap">
-    <div class="cta-banner">
-      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=80" alt="Desert dunes at sunset">
-      <div class="cta-content">
-        <h2>Where does the next route lead?</h2>
-        <p>Tell us three things — where, when, and how many — and a planner will send back a shaped itinerary within a day.</p>
-        <a href="#contact" class="btn btn-primary">Start Planning</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER / CONTACT ============ -->
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">Yatra Route</div>
-        <p>Small-group and private journeys across India and abroad, planned end to end by people who've run the route themselves.</p>
-        <div class="newsletter">
-          <input type="email" placeholder="Your email address">
-          <button>Join</button>
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-teal-900/5 bg-paper px-6 py-5 space-y-4">
+            <a href="#about" class="block font-medium text-ink/80">About</a>
+            <a href="#services" class="block font-medium text-ink/80">Services</a>
+            <a href="#work" class="block font-medium text-ink/80">Work</a>
+            <a href="#process" class="block font-medium text-ink/80">Process</a>
+            <a href="#faq" class="block font-medium text-ink/80">FAQ</a>
+            <a href="#contact" class="block font-medium text-ink/80">Contact</a>
+            <a href="#contact"
+                class="block text-center rounded-full bg-teal-950 text-white font-semibold px-5 py-2.5">Get a
+                proposal</a>
         </div>
-      </div>
-      <div class="footer-col">
-        <h5>Explore</h5>
-        <ul>
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#trips">Trips</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#why">Why Us</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Support</h5>
-        <ul>
-          <li><a href="#">Booking Terms</a></li>
-          <li><a href="#">Cancellation Policy</a></li>
-          <li><a href="#">Travel Insurance</a></li>
-          <li><a href="#">FAQs</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Reach Us</h5>
-        <ul>
-          <li>hello@yatraroute.com</li>
-          <li>+91 98765 43210</li>
-          <li>Connaught Place, New Delhi</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Yatra Route. All rights reserved.</span>
-      <div class="social-row">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="Facebook">FB</a>
-        <a href="#" aria-label="YouTube">YT</a>
-      </div>
-    </div>
-  </div>
-</footer>
+    </header>
 
-<!-- ============ MODAL ============ -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
+    <main id="top">
 
-<script>
-const trips = [
-  {
-    id:1, tag:"Himalaya & Ladakh", title:"Ladakh High Passes", days:"7 Days / 6 Nights", price:"₹38,500", rating:"4.9",
-    desc:"A high-altitude loop from Leh through Khardung La, Nubra Valley and Pangong Tso, with two built-in acclimatization days so the altitude never catches up with you.",
-    hero:"https://images.unsplash.com/photo-1617824077840-0d7a0cd13448?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1600438831035-48f5f196d3bf?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1617824077360-7a77db40aae1?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1581280445448-ab465a010046?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1619837374214-f5b9eb80876d?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive in Leh","Land, rest, and settle into altitude with a slow evening at the market."],["Acclimatize","Short walking day — Shanti Stupa and nearby monasteries, no long drives."],["Leh → Nubra via Khardung La","Cross one of the world's highest motorable passes into the dune valley."],["Nubra → Pangong via Shyok","River-side route to the lake in time for sunset over the water."],["Pangong → Leh","Return via Chang La, second-highest pass on the route."],["Leh local circuit","Hemis, Thiksey and Shey monasteries at an easy pace."],["Departure","Transfer to Leh airport."]]
-  },
-  {
-    id:2, tag:"Coastal & Islands", title:"Andaman Island Hopping", days:"6 Days / 5 Nights", price:"₹42,900", rating:"4.8",
-    desc:"Port Blair to Havelock to Neil Island — reef diving, cellular jail history, and two full beach days with nothing scheduled.",
-    hero:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive Port Blair","Cellular Jail and light and sound show in the evening."],["Ferry to Havelock","Settle in, sunset at Radhanagar Beach."],["Havelock — free day","Optional reef diving or simply the beach."],["Havelock → Neil Island","Slower island, bicycle rentals, tidal pools."],["Neil → Port Blair","Return ferry, free afternoon for shopping."],["Departure","Transfer to Port Blair airport."]]
-  },
-  {
-    id:3, tag:"Heritage Trails", title:"Rajasthan Forts & Palaces", days:"8 Days / 7 Nights", price:"₹35,200", rating:"4.9",
-    desc:"Jaipur, Jodhpur, Udaipur and Jaisalmer — palace stays, a desert night camp, and enough unscheduled time to actually wander each old city.",
-    hero:"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive Jaipur","Amer Fort and the old city walls at golden hour."],["Jaipur city day","City Palace, Hawa Mahal, local bazaars."],["Jaipur → Jodhpur","Drive through rural Rajasthan, evening at Mehrangarh Fort."],["Jodhpur → Jaisalmer","Desert approach, camel ride at sunset."],["Jaisalmer desert camp","Overnight under open sky in the dunes."],["Jaisalmer → Udaipur","Travel day, arrive by evening."],["Udaipur city day","Lake Pichola boat ride, City Palace."],["Departure","Transfer to Udaipur airport."]]
-  },
-  {
-    id:4, tag:"Wildlife Safari", title:"Serengeti & Ngorongoro", days:"6 Days / 5 Nights", price:"₹1,82,000", rating:"5.0",
-    desc:"Big-cat territory across the Serengeti plains and a descent into Ngorongoro Crater — one of the densest wildlife concentrations on earth.",
-    hero:"https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive Arusha","Briefing, gear check, early night before the drive out."],["Tarangire National Park","Full-day game drive, elephant herds along the river."],["Serengeti — arrival","Afternoon game drive on the way into camp."],["Serengeti — full day","Dawn to dusk drive, migration-dependent route."],["Ngorongoro Crater","Descend into the crater floor for a half-day drive."],["Departure","Transfer back to Arusha."]]
-  },
-  {
-    id:5, tag:"Coastal & Islands", title:"Bali Beyond the Beaches", days:"7 Days / 6 Nights", price:"₹68,400", rating:"4.7",
-    desc:"Ubud's rice terraces, Nusa Penida's cliffs, and a temple circuit through the highlands — planned around the parts of Bali most itineraries skip.",
-    hero:"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive Denpasar → Ubud","Settle in, evening at a local warung."],["Ubud highlands","Tegallalang rice terraces, coffee plantation."],["Temple circuit","Tirta Empul and Besakih, the mother temple."],["Ubud → Nusa Penida","Boat crossing, Kelingking cliff viewpoint."],["Nusa Penida full day","Crystal Bay and Angel's Billabong."],["Penida → Seminyak","Return crossing, beach evening."],["Departure","Transfer to Denpasar airport."]]
-  },
-  {
-    id:6, tag:"Himalaya & Ladakh", title:"Kerala Backwaters & Hills", days:"6 Days / 5 Nights", price:"₹31,600", rating:"4.8",
-    desc:"Munnar's tea hills into the Alleppey backwaters — a houseboat night included, paced slow on purpose.",
-    hero:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
-    gallery:["https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80","https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=400&q=80"],
-    itinerary:[["Arrive Kochi","Fort Kochi walk, evening Kathakali performance."],["Kochi → Munnar","Drive into the hills, tea estate visit."],["Munnar full day","Eravikulam National Park, viewpoints."],["Munnar → Alleppey","Descend to the backwaters, board houseboat."],["Houseboat cruise","Overnight on the water, village stops."],["Departure","Transfer to Kochi airport."]]
-  }
-];
+        <!-- ============ HERO ============ -->
+        <section class="relative overflow-hidden pt-40 pb-24 lg:pt-48 lg:pb-32">
+            <div class="absolute -top-24 -right-32 w-[520px] h-[520px] rounded-full bg-teal-100/70 blur-3xl"></div>
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 relative grid lg:grid-cols-[1.15fr_1fr] gap-16 items-center">
+                <div class="reveal">
+                    <p class="text-sm font-semibold text-teal-700 tracking-wide">Soilwrap Technologies · New Delhi,
+                        India</p>
+                    <h1
+                        class="mt-5 font-display font-bold text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[3.6rem] text-teal-950 max-w-xl">
+                        Let's build the reach and revenue your business deserves.
+                    </h1>
+                    <p class="mt-6 text-lg text-ink/65 max-w-lg leading-relaxed">
+                        An all-in-one technology partner for website & software development, digital marketing,
+                        marketplace growth, payment integration and branding — built by a team that treats your goals as
+                        our own.
+                    </p>
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+                        <a href="#contact"
+                            class="rounded-full bg-teal-600 text-white font-semibold px-7 py-3.5 hover:bg-teal-700 transition-colors shadow-lg shadow-teal-600/20">Start
+                            your project</a>
+                        <a href="#services"
+                            class="rounded-full border border-teal-950/15 text-teal-950 font-semibold px-7 py-3.5 hover:bg-teal-950/5 transition-colors">Explore
+                            services</a>
+                    </div>
 
-const tripGrid = document.getElementById('tripGrid');
-tripGrid.innerHTML = trips.map(t => `
-  <div class="trip-card">
-    <div class="trip-img">
-      <img src="${t.hero}" alt="${t.title}">
-      <span class="trip-days">${t.days}</span>
-    </div>
-    <div class="trip-body">
-      <div class="trip-loc">${t.tag}</div>
-      <h3>${t.title}</h3>
-      <p>${t.desc.slice(0,86)}${t.desc.length>86?'…':''}</p>
-      <div class="trip-foot">
-        <div class="trip-price"><b>${t.price}</b><span> / person</span></div>
-        <button class="view-link" onclick="openTrip(${t.id})">View Itinerary →</button>
-      </div>
-    </div>
-  </div>
-`).join('');
+                    <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-lg">
+                        <div>
+                            <p class="font-display text-3xl font-bold text-teal-950">8+</p>
+                            <p class="text-sm text-ink/55 mt-1">Years experience</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-3xl font-bold text-teal-950">40+</p>
+                            <p class="text-sm text-ink/55 mt-1">Team strength</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-3xl font-bold text-teal-950">300+</p>
+                            <p class="text-sm text-ink/55 mt-1">Websites launched</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-3xl font-bold text-teal-950">500+</p>
+                            <p class="text-sm text-ink/55 mt-1">Assignments</p>
+                        </div>
+                    </div>
+                </div>
 
-function openTrip(id){
-  const t = trips.find(x => x.id === id);
-  const modal = document.getElementById('modalContent');
-  modal.innerHTML = `
-    <div class="modal-hero">
-      <img src="${t.hero}" alt="${t.title}">
-      <button class="modal-close" onclick="closeTrip()" aria-label="Close">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="modal-tag">${t.tag}</div>
-      <h3>${t.title}</h3>
-      <div class="modal-meta">
-        <div><span>Duration</span><b>${t.days}</b></div>
-        <div><span>From</span><b>${t.price}</b></div>
-        <div><span>Rating</span><b>★ ${t.rating}</b></div>
-      </div>
-      <p class="modal-desc">${t.desc}</p>
-      <h4 class="itin-head">Day by day</h4>
-      ${t.itinerary.map((d,i)=>`
-        <div class="day-row" style="border-color:var(--line);">
-          <div class="day-num" style="color:var(--amber);">${String(i+1).padStart(2,'0')}</div>
-          <div class="day-copy"><h4 style="color:var(--text);">${d[0]}</h4><p style="color:var(--text-soft);">${d[1]}</p></div>
+                <div class="reveal" style="animation-delay:.15s">
+                    <div class="relative rounded-[28px] bg-teal-950 p-8 lg:p-10 grain shadow-2xl shadow-teal-950/30">
+                        <p class="text-teal-200/60 text-sm font-medium">Growth snapshot</p>
+                        <p class="font-display text-white text-xl font-semibold mt-1">Client revenue trend</p>
+                        <svg viewBox="0 0 320 160" class="w-full mt-6">
+                            <polyline points="0,130 40,120 80,100 120,105 160,70 200,80 240,45 280,52 320,20"
+                                fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <polyline
+                                points="0,130 40,120 80,100 120,105 160,70 200,80 240,45 280,52 320,20 320,160 0,160"
+                                fill="url(#g1)" opacity="0.25" />
+                            <defs>
+                                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#5EEAD4" />
+                                    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="mt-6 grid grid-cols-3 gap-3">
+                            <div class="rounded-xl bg-white/5 p-3.5">
+                                <p class="text-mint text-lg font-display font-semibold">+64%</p>
+                                <p class="text-white/50 text-xs mt-0.5">Avg. traffic lift</p>
+                            </div>
+                            <div class="rounded-xl bg-white/5 p-3.5">
+                                <p class="text-mint text-lg font-display font-semibold">30d</p>
+                                <p class="text-white/50 text-xs mt-0.5">Avg. launch time</p>
+                            </div>
+                            <div class="rounded-xl bg-white/5 p-3.5">
+                                <p class="text-mint text-lg font-display font-semibold">4.8/5</p>
+                                <p class="text-white/50 text-xs mt-0.5">Client rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section id="about" class="py-24 lg:py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <p class="text-sm font-semibold text-teal-700">About us</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">
+                        As long as we're together, we keep growing.
+                    </h2>
+                    <p class="mt-6 text-ink/65 leading-relaxed">
+                        Soilwrap Technologies is a Delhi-based team delivering innovative solutions for businesses
+                        navigating a fast-paced digital world. We believe using technology to reach your goals should be
+                        simple — so we work closely with every client to understand exactly what they need before we
+                        build anything.
+                    </p>
+                    <p class="mt-4 text-ink/65 leading-relaxed">
+                        From website development to cloud computing, marketing, and payments, our team brings the skills
+                        needed to help you compete and grow, backed by an approach that puts client satisfaction first.
+                    </p>
+                    <a href="#contact"
+                        class="mt-8 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-950 transition-colors">
+                        Discover more
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="rounded-2xl border border-teal-950/8 p-6">
+                        <p class="font-display font-semibold text-teal-950">Client-first discovery</p>
+                        <p class="text-sm text-ink/60 mt-2 leading-relaxed">Real analysis of your competitors, market,
+                            and business model before we propose anything.</p>
+                    </div>
+                    <div class="rounded-2xl border border-teal-950/8 p-6">
+                        <p class="font-display font-semibold text-teal-950">Listening, seriously</p>
+                        <p class="text-sm text-ink/60 mt-2 leading-relaxed">The importance of hearing what you actually
+                            need shapes every decision we make.</p>
+                    </div>
+                    <div class="rounded-2xl border border-teal-950/8 p-6">
+                        <p class="font-display font-semibold text-teal-950">Structured for change</p>
+                        <p class="text-sm text-ink/60 mt-2 leading-relaxed">We analyse your structure and business model
+                            so implementation can adapt as you grow.</p>
+                    </div>
+                    <div class="rounded-2xl border border-teal-950/8 p-6">
+                        <p class="font-display font-semibold text-teal-950">Targets, not guesswork</p>
+                        <p class="text-sm text-ink/60 mt-2 leading-relaxed">Every project is planned around clear
+                            targets and a realistic growth timeline.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ INDUSTRIES ============ -->
+        <section class="py-20 lg:py-24 bg-teal-50 border-y border-teal-950/6">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                    <div class="max-w-xl">
+                        <p class="text-sm font-semibold text-teal-700">Industries we serve</p>
+                        <h2 class="mt-4 font-display font-bold text-3xl text-teal-950 leading-tight">Domain context, not
+                            just code</h2>
+                        <p class="mt-4 text-ink/65 leading-relaxed">Every sector has its own compliance, buyer behaviour
+                            and margins — our builds are shaped around them, not bolted on afterward.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="rounded-2xl bg-white p-6 border border-teal-950/6">
+                        <p class="font-display font-semibold text-teal-950">Healthcare & medical devices</p>
+                        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Catalogue sites and B2B ordering portals for
+                            surgical and diagnostic suppliers.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white p-6 border border-teal-950/6">
+                        <p class="font-display font-semibold text-teal-950">D2C & retail</p>
+                        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Storefronts and marketplace listings built
+                            to convert browsers into repeat buyers.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white p-6 border border-teal-950/6">
+                        <p class="font-display font-semibold text-teal-950">Professional services</p>
+                        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Credibility-first sites for consultancies,
+                            agencies and B2B service providers.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white p-6 border border-teal-950/6">
+                        <p class="font-display font-semibold text-teal-950">Manufacturing & industrial</p>
+                        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Product specs, distributor networks and
+                            enquiry pipelines, made easy to browse.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SERVICES ============ -->
+        <section id="services" class="py-24 lg:py-32 bg-paper">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-teal-700">Our expertise</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">Crafting
+                        exceptional digital experiences</h2>
+                    <p class="mt-5 text-ink/65 leading-relaxed">Five specialisms, tailored to your business needs — from
+                        a first website to a full growth stack.</p>
+                </div>
+
+                <div class="mt-16 space-y-5">
+
+                    <!-- Web Development -->
+                    <div
+                        class="grid lg:grid-cols-[auto_1fr] gap-8 items-center rounded-3xl bg-white p-8 lg:p-10 border border-teal-950/6">
+                        <div class="w-14 h-14 rounded-2xl bg-teal-600/10 flex items-center justify-center shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="14" rx="2" stroke="#0D9488" stroke-width="1.7" />
+                                <path d="M8 21h8M12 18v3" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-teal-950">Web development</h3>
+                            <p class="mt-2 text-ink/60 leading-relaxed max-w-2xl">We design, build, test, launch and
+                                maintain websites, mobile apps, and custom software with fast, reliable, and affordable
+                                delivery — prioritising performance and 100% client satisfaction.</p>
+                        </div>
+                    </div>
+
+                    <!-- Marketing -->
+                    <div
+                        class="grid lg:grid-cols-[1fr_auto] gap-8 items-center rounded-3xl bg-white p-8 lg:p-10 border border-teal-950/6">
+                        <div class="lg:order-1">
+                            <h3 class="font-display font-semibold text-xl text-teal-950">Marketing</h3>
+                            <p class="mt-2 text-ink/60 leading-relaxed max-w-2xl">Content marketing, influencer
+                                collaborations, affiliate programs and paid ads, tailored to tap into a
+                                4.76-billion-strong social audience and drive sustainable ROI.</p>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-teal-600/10 flex items-center justify-center shrink-0 lg:order-2">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19V9M10 19V5M16 19v-7M20 19V3" stroke="#0D9488" stroke-width="1.7"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Marketplace -->
+                    <div
+                        class="grid lg:grid-cols-[auto_1fr] gap-8 items-center rounded-3xl bg-white p-8 lg:p-10 border border-teal-950/6">
+                        <div class="w-14 h-14 rounded-2xl bg-teal-600/10 flex items-center justify-center shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 8l1.5-4h13L20 8M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1V8z" stroke="#0D9488"
+                                    stroke-width="1.7" stroke-linejoin="round" />
+                                <path d="M9 12a3 3 0 006 0" stroke="#0D9488" stroke-width="1.7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-teal-950">Marketplace</h3>
+                            <p class="mt-2 text-ink/60 leading-relaxed max-w-2xl">End-to-end setup, listing and sales
+                                optimisation across Amazon, Flipkart, Myntra, Swiggy and Zomato — engineered for maximum
+                                visibility and performance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Solutions -->
+                    <div
+                        class="grid lg:grid-cols-[1fr_auto] gap-8 items-center rounded-3xl bg-white p-8 lg:p-10 border border-teal-950/6">
+                        <div class="lg:order-1">
+                            <h3 class="font-display font-semibold text-xl text-teal-950">Payment solutions</h3>
+                            <p class="mt-2 text-ink/60 leading-relaxed max-w-2xl">Gateway integration, transaction
+                                optimisation and compliance assurance so you can offer a secure, convenient checkout
+                                that builds customer trust.</p>
+                        </div>
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-teal-600/10 flex items-center justify-center shrink-0 lg:order-2">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                <rect x="2.5" y="6" width="19" height="13" rx="2" stroke="#0D9488" stroke-width="1.7" />
+                                <path d="M2.5 10.5h19" stroke="#0D9488" stroke-width="1.7" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Branding -->
+                    <div
+                        class="grid lg:grid-cols-[auto_1fr] gap-8 items-center rounded-3xl bg-white p-8 lg:p-10 border border-teal-950/6">
+                        <div class="w-14 h-14 rounded-2xl bg-teal-600/10 flex items-center justify-center shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="#0D9488" stroke-width="1.7" />
+                                <path
+                                    d="M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.4-3.8-8.5S9.5 5.9 12 3.5z"
+                                    stroke="#0D9488" stroke-width="1.7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-teal-950">Branding</h3>
+                            <p class="mt-2 text-ink/60 leading-relaxed max-w-2xl">Logo design, tagline development and
+                                strategic positioning that go beyond a mark — building an identity your audience
+                                recognises and trusts.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-14 grid sm:grid-cols-3 gap-6 border-t border-teal-950/8 pt-14">
+                    <div>
+                        <p class="font-display text-3xl font-bold text-teal-950">30-day</p>
+                        <p class="mt-1.5 text-sm text-ink/60">Average time from kickoff to a live, tested website</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl font-bold text-teal-950">18</p>
+                        <p class="mt-1.5 text-sm text-ink/60">Payment gateways and marketplaces we've integrated</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl font-bold text-teal-950">6</p>
+                        <p class="mt-1.5 text-sm text-ink/60">Industries with dedicated playbooks, from retail to
+                            healthcare</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CASE STUDIES ============ -->
+        <section id="work" class="py-24 lg:py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-teal-700">Selected work</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">Outcomes
+                        we've helped clients reach</h2>
+                    <p class="mt-5 text-ink/65 leading-relaxed">A snapshot of the kind of problems we get called in for
+                        — and how each one resolved.</p>
+                </div>
+
+                <div class="mt-14 grid lg:grid-cols-3 gap-6">
+                    <div class="rounded-3xl border border-teal-950/8 p-8 flex flex-col">
+                        <span class="text-xs font-semibold text-teal-600 uppercase tracking-wide">Healthcare · Catalogue
+                            site</span>
+                        <p class="mt-4 font-display font-semibold text-xl text-teal-950">A supplier's product line,
+                            finally searchable</p>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed flex-1">A surgical equipment distributor had
+                            a 400-product line stuck in PDF catalogues. We rebuilt it as a searchable, categorised site
+                            their sales team could send links from directly.</p>
+                        <div class="mt-6 pt-6 border-t border-teal-950/8 flex items-center gap-6">
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">400+</p>
+                                <p class="text-xs text-ink/50">products organised</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">3 wks</p>
+                                <p class="text-xs text-ink/50">build to launch</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-teal-950/8 p-8 flex flex-col">
+                        <span class="text-xs font-semibold text-teal-600 uppercase tracking-wide">Retail ·
+                            Payments</span>
+                        <p class="mt-4 font-display font-semibold text-xl text-teal-950">Checkout that stopped losing
+                            customers</p>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed flex-1">A D2C brand was losing sales at
+                            checkout due to a single, unreliable gateway. We added UPI and wallet options and rebuilt
+                            the flow around fewer steps.</p>
+                        <div class="mt-6 pt-6 border-t border-teal-950/8 flex items-center gap-6">
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">3</p>
+                                <p class="text-xs text-ink/50">gateways added</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">↓ drop-off</p>
+                                <p class="text-xs text-ink/50">at checkout</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-teal-950/8 p-8 flex flex-col">
+                        <span class="text-xs font-semibold text-teal-600 uppercase tracking-wide">Professional services
+                            · Brand + site</span>
+                        <p class="mt-4 font-display font-semibold text-xl text-teal-950">A rebrand that actually shipped
+                            a site</p>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed flex-1">A consultancy needed a new identity
+                            and a site to match, on a fixed timeline before a funding round. Branding and build ran in
+                            parallel instead of one waiting on the other.</p>
+                        <div class="mt-6 pt-6 border-t border-teal-950/8 flex items-center gap-6">
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">1</p>
+                                <p class="text-xs text-ink/50">combined sprint</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-teal-950 text-lg">On time</p>
+                                <p class="text-xs text-ink/50">for the raise</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ WHY CHOOSE US ============ -->
+        <section class="py-24 lg:py-32 bg-teal-950 text-white grain relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-mint">Why choose us</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl leading-tight">Your trusted partner in
+                        IT innovation</h2>
+                </div>
+
+                <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="rounded-2xl bg-white/5 p-7 border border-white/10">
+                        <p class="font-display font-semibold text-lg">Client-centric approach</p>
+                        <p class="mt-3 text-sm text-white/60 leading-relaxed">We prioritise understanding your unique
+                            needs and tailor every solution to meet them.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 p-7 border border-white/10">
+                        <p class="font-display font-semibold text-lg">Innovative solutions</p>
+                        <p class="mt-3 text-sm text-white/60 leading-relaxed">We stay ahead of the curve by leveraging
+                            the latest technological advancements.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 p-7 border border-white/10">
+                        <p class="font-display font-semibold text-lg">Quality assurance</p>
+                        <p class="mt-3 text-sm text-white/60 leading-relaxed">Our commitment to quality ensures
+                            exceptional results, delivered every time.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 p-7 border border-white/10">
+                        <p class="font-display font-semibold text-lg">Sustainable practices</p>
+                        <p class="mt-3 text-sm text-white/60 leading-relaxed">By enabling remote work, we help reduce
+                            congestion and pollution for a greener future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TESTIMONIALS ============ -->
+        <section class="py-24 lg:py-32 bg-paper">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-teal-700">In their words</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">What
+                        clients say once the project ships</h2>
+                </div>
+
+                <div class="mt-14 grid lg:grid-cols-3 gap-6">
+                    <div class="rounded-3xl bg-white border border-teal-950/8 p-8">
+                        <svg width="28" height="20" viewBox="0 0 28 20" fill="none" class="text-teal-600">
+                            <path
+                                d="M0 20V11.4C0 4.6 4 .6 10.8 0l.6 3.4C7.6 4.2 5.4 6.4 5 10h5.4v10H0zm15.6 0V11.4c0-6.8 4-10.8 10.8-11.4l.6 3.4c-3.8.8-6 3-6.4 6.6h5.4v10h-10.4z"
+                                fill="currentColor" />
+                        </svg>
+                        <p class="mt-5 text-ink/70 leading-relaxed">"We came in with a messy product catalogue and no
+                            real online presence. Soilwrap turned it into a site our sales team is actually proud to
+                            share."</p>
+                        <div class="mt-6 pt-5 border-t border-teal-950/8">
+                            <p class="font-display font-semibold text-teal-950 text-sm">Operations Head</p>
+                            <p class="text-xs text-ink/50 mt-0.5">Medical equipment distributor</p>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl bg-white border border-teal-950/8 p-8">
+                        <svg width="28" height="20" viewBox="0 0 28 20" fill="none" class="text-teal-600">
+                            <path
+                                d="M0 20V11.4C0 4.6 4 .6 10.8 0l.6 3.4C7.6 4.2 5.4 6.4 5 10h5.4v10H0zm15.6 0V11.4c0-6.8 4-10.8 10.8-11.4l.6 3.4c-3.8.8-6 3-6.4 6.6h5.4v10h-10.4z"
+                                fill="currentColor" />
+                        </svg>
+                        <p class="mt-5 text-ink/70 leading-relaxed">"They didn't just add a payment gateway — they
+                            questioned why checkout had six steps in the first place. That's the kind of push we
+                            needed."</p>
+                        <div class="mt-6 pt-5 border-t border-teal-950/8">
+                            <p class="font-display font-semibold text-teal-950 text-sm">Founder</p>
+                            <p class="text-xs text-ink/50 mt-0.5">D2C retail brand</p>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl bg-white border border-teal-950/8 p-8">
+                        <svg width="28" height="20" viewBox="0 0 28 20" fill="none" class="text-teal-600">
+                            <path
+                                d="M0 20V11.4C0 4.6 4 .6 10.8 0l.6 3.4C7.6 4.2 5.4 6.4 5 10h5.4v10H0zm15.6 0V11.4c0-6.8 4-10.8 10.8-11.4l.6 3.4c-3.8.8-6 3-6.4 6.6h5.4v10h-10.4z"
+                                fill="currentColor" />
+                        </svg>
+                        <p class="mt-5 text-ink/70 leading-relaxed">"Branding and the website usually happen in two
+                            separate, disconnected projects. Soilwrap ran them together, and it saved us weeks."</p>
+                        <div class="mt-6 pt-5 border-t border-teal-950/8">
+                            <p class="font-display font-semibold text-teal-950 text-sm">Managing Partner</p>
+                            <p class="text-xs text-ink/50 mt-0.5">Business consultancy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROCESS ============ -->
+        <section id="process" class="py-24 lg:py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-teal-700">Our process</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">A
+                        streamlined approach to excellence</h2>
+                </div>
+
+                <div class="mt-16 grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <p class="text-sm font-semibold text-teal-600 mb-6">Onboarding</p>
+                        <div class="space-y-8 border-l border-teal-950/10 pl-7">
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                                <p class="font-display font-semibold text-teal-950">Paperwork & initial discussion</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">We start with a detailed
+                                    conversation about your goals and the services you need — development, branding,
+                                    payments, marketplace or marketing.</p>
+                            </div>
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                                <p class="font-display font-semibold text-teal-950">The formal proposal</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">A proposal covering scope,
+                                    deliverables and pricing follows. On acceptance, an initial payment is made, with
+                                    the remainder reserved for final delivery.</p>
+                            </div>
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                                <p class="font-display font-semibold text-teal-950">Research & strategy</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">We dig into your business,
+                                    industry and audience to build a strategy that's tailored, not templated.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-teal-600 mb-6">Deployment</p>
+                        <div class="space-y-8 border-l border-teal-950/10 pl-7">
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-950 text-white text-xs font-bold flex items-center justify-center">4</span>
+                                <p class="font-display font-semibold text-teal-950">Design & development</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">You'll receive visual drafts for
+                                    every key piece — from web pages to brand elements — checked against your vision at
+                                    each step.</p>
+                            </div>
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-950 text-white text-xs font-bold flex items-center justify-center">5</span>
+                                <p class="font-display font-semibold text-teal-950">Flexibility & control</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">A CMS gives you the freedom to
+                                    update content or adjust strategy yourself, without depending on a developer for
+                                    every change.</p>
+                            </div>
+                            <div class="relative">
+                                <span
+                                    class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-teal-950 text-white text-xs font-bold flex items-center justify-center">6</span>
+                                <p class="font-display font-semibold text-teal-950">Testing, launch & optimisation</p>
+                                <p class="mt-1.5 text-sm text-ink/60 leading-relaxed">Everything is tested across
+                                    devices and browsers for speed and compatibility, then deployed and handed over
+                                    ready for the market.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PAYMENTS ============ -->
+        <section id="payments" class="py-24 lg:py-32 bg-paper">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-teal-700">Payment solutions</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">Seamless
+                        payment integration</h2>
+                    <p class="mt-5 text-ink/65 leading-relaxed">Local and international gateways, wired into your
+                        checkout for fast, secure transactions.</p>
+                </div>
+
+                <div class="mt-10 flex flex-wrap gap-3" id="pgTabs">
+                    <button data-tab="all"
+                        class="pg-tab rounded-full px-5 py-2.5 text-sm font-semibold bg-teal-950 text-white">All
+                        gateways</button>
+                    <button data-tab="intl"
+                        class="pg-tab rounded-full px-5 py-2.5 text-sm font-semibold bg-white text-ink/60 border border-teal-950/10">International</button>
+                    <button data-tab="indian"
+                        class="pg-tab rounded-full px-5 py-2.5 text-sm font-semibold bg-white text-ink/60 border border-teal-950/10">Indian</button>
+                    <button data-tab="wallet"
+                        class="pg-tab rounded-full px-5 py-2.5 text-sm font-semibold bg-white text-ink/60 border border-teal-950/10">Digital
+                        wallet</button>
+                </div>
+
+                <div class="mt-8 grid sm:grid-cols-3 md:grid-cols-4 gap-4" id="pgGrid">
+                    <div data-group="intl"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        PayPal</div>
+                    <div data-group="intl"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        Stripe</div>
+                    <div data-group="intl"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        Authorize.net</div>
+                    <div data-group="indian"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        BillDesk</div>
+                    <div data-group="indian"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        Razorpay</div>
+                    <div data-group="wallet"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        Google Pay</div>
+                    <div data-group="wallet"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        Paytm</div>
+                    <div data-group="wallet"
+                        class="pg-item rounded-2xl bg-white border border-teal-950/8 py-6 flex items-center justify-center font-display font-semibold text-teal-950">
+                        UPI</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section id="faq" class="py-24 lg:py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[0.8fr_1.2fr] gap-16">
+                <div>
+                    <p class="text-sm font-semibold text-teal-700">Common questions</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">Before you
+                        get in touch</h2>
+                    <p class="mt-5 text-ink/65 leading-relaxed max-w-sm">Answers to what most clients ask before a first
+                        call. Anything else — just message us.</p>
+                </div>
+
+                <div class="divide-y divide-teal-950/8" id="faqList">
+                    <details class="group py-5" open>
+                        <summary
+                            class="flex items-center justify-between cursor-pointer list-none font-display font-semibold text-teal-950">
+                            How long does a typical website project take?
+                            <svg class="shrink-0 ml-4 transition-transform group-open:rotate-45" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed max-w-xl">Most single-site projects go live
+                            within 3–5 weeks of the proposal being signed off — depending on how much content and how
+                            many revision rounds are needed.</p>
+                    </details>
+                    <details class="group py-5">
+                        <summary
+                            class="flex items-center justify-between cursor-pointer list-none font-display font-semibold text-teal-950">
+                            Can I update the website myself after launch?
+                            <svg class="shrink-0 ml-4 transition-transform group-open:rotate-45" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed max-w-xl">Yes — every site ships with a CMS,
+                            so you can add content, swap images, or edit copy without waiting on a developer for routine
+                            changes.</p>
+                    </details>
+                    <details class="group py-5">
+                        <summary
+                            class="flex items-center justify-between cursor-pointer list-none font-display font-semibold text-teal-950">
+                            Do you work with businesses outside India?
+                            <svg class="shrink-0 ml-4 transition-transform group-open:rotate-45" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed max-w-xl">Yes — our payment integrations and
+                            marketing playbooks cover international as well as Indian gateways and platforms, and most
+                            of our process runs comfortably over calls and async updates.</p>
+                    </details>
+                    <details class="group py-5">
+                        <summary
+                            class="flex items-center justify-between cursor-pointer list-none font-display font-semibold text-teal-950">
+                            How is pricing structured?
+                            <svg class="shrink-0 ml-4 transition-transform group-open:rotate-45" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed max-w-xl">Every project gets a formal
+                            proposal with a fixed scope and price before work begins. Typically an initial payment
+                            starts the project, with the remainder due at final delivery.</p>
+                    </details>
+                    <details class="group py-5">
+                        <summary
+                            class="flex items-center justify-between cursor-pointer list-none font-display font-semibold text-teal-950">
+                            What if I only need one service, not the full stack?
+                            <svg class="shrink-0 ml-4 transition-transform group-open:rotate-45" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink/60 leading-relaxed max-w-xl">That's fine — development,
+                            marketing, marketplace, payments and branding are all offered independently. Most clients
+                            start with one and add others once they see results.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT / CTA ============ -->
+        <section id="contact" class="py-24 lg:py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1fr_1.1fr] gap-16">
+                <div>
+                    <p class="text-sm font-semibold text-teal-700">Let's work together</p>
+                    <h2 class="mt-4 font-display font-bold text-3xl lg:text-4xl text-teal-950 leading-tight">Tell us
+                        about your goals — we'll tell you how we'll get there.</h2>
+                    <p class="mt-5 text-ink/65 leading-relaxed max-w-md">Share a few details and our team will get back
+                        to you with next steps, usually within one business day.</p>
+
+                    <div class="mt-10 space-y-4 text-sm">
+                        <div class="flex items-center gap-3 text-ink/70">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 3a2 2 0 01-.5 2L8 10a16 16 0 006 6l1.3-1.3a2 2 0 012-.5c1 .3 2 .5 3 .6a2 2 0 011.7 2z"
+                                    stroke="#0D9488" stroke-width="1.6" />
+                            </svg>
+                            +91 88260 88213
+                        </div>
+                        <div class="flex items-center gap-3 text-ink/70">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h16v16H4V4z" stroke="#0D9488" stroke-width="1.6" />
+                                <path d="M4 6l8 7 8-7" stroke="#0D9488" stroke-width="1.6" />
+                            </svg>
+                            care@soilwrap.com
+                        </div>
+                        <div class="flex items-center gap-3 text-ink/70">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 21s7-6.5 7-11.5A7 7 0 105 9.5C5 14.5 12 21 12 21z" stroke="#0D9488"
+                                    stroke-width="1.6" />
+                                <circle cx="12" cy="9.5" r="2.3" stroke="#0D9488" stroke-width="1.6" />
+                            </svg>
+                            1F 683, Sunlight Colony Phase-2, New Delhi – 110014
+                        </div>
+                    </div>
+                </div>
+
+                <form class="rounded-3xl bg-paper border border-teal-950/8 p-8 lg:p-10 space-y-5"
+                    onsubmit="event.preventDefault(); this.reset(); document.getElementById('formNote').classList.remove('hidden');">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="text-sm font-medium text-ink/70">Full name</label>
+                            <input required type="text"
+                                class="mt-1.5 w-full rounded-xl border border-teal-950/12 bg-white px-4 py-3 text-sm focus:border-teal-600 outline-none"
+                                placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-ink/70">Contact number</label>
+                            <input required type="tel"
+                                class="mt-1.5 w-full rounded-xl border border-teal-950/12 bg-white px-4 py-3 text-sm focus:border-teal-600 outline-none"
+                                placeholder="+91 00000 00000">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-ink/70">Email address</label>
+                        <input required type="email"
+                            class="mt-1.5 w-full rounded-xl border border-teal-950/12 bg-white px-4 py-3 text-sm focus:border-teal-600 outline-none"
+                            placeholder="you@company.com">
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-ink/70">Website URL (if any)</label>
+                        <input type="url"
+                            class="mt-1.5 w-full rounded-xl border border-teal-950/12 bg-white px-4 py-3 text-sm focus:border-teal-600 outline-none"
+                            placeholder="https://">
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-ink/70">What do you need help with?</label>
+                        <textarea rows="3"
+                            class="mt-1.5 w-full rounded-xl border border-teal-950/12 bg-white px-4 py-3 text-sm focus:border-teal-600 outline-none"
+                            placeholder="Tell us a bit about the project"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full rounded-xl bg-teal-600 text-white font-semibold py-3.5 hover:bg-teal-700 transition-colors">Send
+                        message</button>
+                    <p id="formNote" class="hidden text-sm text-teal-700 text-center">Thanks — we'll be in touch
+                        shortly.</p>
+                    <p class="text-xs text-ink/40 text-center">100% privacy. We will not spam you.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-teal-950 text-white pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 20C4 20 6 6 12 4C18 6 20 20 20 20" stroke="white" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M9 20C9 15 10 11 12 9C14 11 15 15 15 20" stroke="#5EEAD4" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <span class="font-display font-bold text-lg">Soilwrap</span>
+                    </div>
+                    <p class="mt-5 text-sm text-white/50 leading-relaxed max-w-xs">1F 683, Sunlight Colony Phase-2, New
+                        Delhi – 110014, India</p>
+                    <p class="mt-3 text-sm text-white/50">+91 88260 88213 · care@soilwrap.com</p>
+                </div>
+
+                <div>
+                    <p class="font-display font-semibold text-sm mb-4">Company</p>
+                    <ul class="space-y-2.5 text-sm text-white/55">
+                        <li><a href="#top" class="hover:text-white">Home</a></li>
+                        <li><a href="#about" class="hover:text-white">About us</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact us</a></li>
+                        <li><a href="#" class="hover:text-white">Career</a></li>
+                        <li><a href="#" class="hover:text-white">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="font-display font-semibold text-sm mb-4">Services</p>
+                    <ul class="space-y-2.5 text-sm text-white/55">
+                        <li><a href="#services" class="hover:text-white">Development</a></li>
+                        <li><a href="#services" class="hover:text-white">Marketing</a></li>
+                        <li><a href="#services" class="hover:text-white">Marketplace</a></li>
+                        <li><a href="#payments" class="hover:text-white">Payment solution</a></li>
+                        <li><a href="#services" class="hover:text-white">Branding</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="font-display font-semibold text-sm mb-4">Follow us</p>
+                    <div class="flex gap-3">
+                        <a href="#" aria-label="Facebook"
+                            class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center hover:bg-white/15"><svg
+                                width="15" height="15" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M22 12a10 10 0 10-11.6 9.9v-7H8v-2.9h2.4V9.7c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .1 2 .1v2.7h-1.4c-1.2 0-1.5.7-1.5 1.5v1.7H16l-.4 2.9h-2.2v7A10 10 0 0022 12z" />
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"
+                            class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center hover:bg-white/15"><svg
+                                width="15" height="15" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-width="1.6" />
+                                <circle cx="12" cy="12" r="4" stroke="white" stroke-width="1.6" />
+                                <circle cx="17.2" cy="6.8" r="1" fill="white" />
+                            </svg></a>
+                        <a href="#" aria-label="LinkedIn"
+                            class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center hover:bg-white/15"><svg
+                                width="15" height="15" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6v6.3h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7h-4V9z" />
+                            </svg></a>
+                        <a href="#" aria-label="Twitter"
+                            class="w-9 h-9 rounded-full bg-white/8 flex items-center justify-center hover:bg-white/15"><svg
+                                width="15" height="15" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M22 5.9c-.7.3-1.5.6-2.4.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4 4 0 00-6.9 3.7A11.4 11.4 0 013 4.9a4 4 0 001.2 5.4c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.6 3.3 4-.6.2-1.3.2-2 .1.6 1.7 2.1 2.9 4 3a8 8 0 01-5.9 1.6A11.3 11.3 0 0007 20c7.5 0 11.6-6.4 11.6-12v-.5c.8-.6 1.4-1.3 1.9-2.1z" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+                <p>© 2026 Soilwrap Technologies. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white/70">Privacy policy</a>
+                    <a href="#" class="hover:text-white/70">Refund policy</a>
+                    <a href="#" class="hover:text-white/70">Terms of service</a>
+                </div>
+            </div>
         </div>
-      `).join('')}
-      <div class="modal-gallery">
-        ${t.gallery.map(g=>`<img src="${g}" alt="${t.title} photo">`).join('')}
-      </div>
-      <div class="modal-actions">
-        <a href="#contact" class="btn btn-primary" onclick="closeTrip()">Enquire About This Trip</a>
-        <button class="btn btn-outline" onclick="closeTrip()">Close</button>
-      </div>
-    </div>
-  `;
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeTrip(){
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('modalOverlay').addEventListener('click', e=>{
-  if(e.target.id === 'modalOverlay') closeTrip();
-});
-document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeTrip(); });
+    </footer>
 
-// Gallery filter
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.masonry-item').forEach(item=>{
-      item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
-    });
-  });
-});
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-// Mobile nav
-const burgerBtn = document.getElementById('burgerBtn');
-const mobileNav = document.getElementById('mobileNav');
-const mobileNavClose = document.getElementById('mobileNavClose');
-function openMobileNav(){ mobileNav.classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeMobileNav(){ mobileNav.classList.remove('open'); document.body.style.overflow = ''; }
-burgerBtn.addEventListener('click', openMobileNav);
-mobileNavClose.addEventListener('click', closeMobileNav);
-mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMobileNav));
-</script>
+        const tabs = document.querySelectorAll('.pg-tab');
+        const items = document.querySelectorAll('.pg-item');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => { t.classList.remove('bg-teal-950', 'text-white'); t.classList.add('bg-white', 'text-ink/60', 'border', 'border-teal-950/10'); });
+                tab.classList.add('bg-teal-950', 'text-white'); tab.classList.remove('bg-white', 'text-ink/60', 'border', 'border-teal-950/10');
+                const group = tab.dataset.tab;
+                items.forEach(item => {
+                    item.style.display = (group === 'all' || item.dataset.group === group) ? 'flex' : 'none';
+                });
+            });
+        });
+    </script>
+
 </body>
+
 </html>
